@@ -50,6 +50,22 @@ const slideshowPhotos = photoEntries
 const photos = photoEntries
   .filter(([path]) => !/prenup-(pacific-cebu-resort|taiwan|montebello(?:-hs)?)-\d+\.(jpg|jpeg|png|webp|avif)$/.test(path))
   .map(([, src]) => src)
+const facebookPreviews = [
+  {
+    title: 'Prenup Photos',
+    description: 'View our prenup photo post on Facebook',
+    href: 'https://www.facebook.com/share/p/1H3AQmdQqz/',
+    src: photoEntries.find(([path]) => path.endsWith('prenup-montebello-1.webp'))?.[1],
+    type: 'photo',
+  },
+  {
+    title: 'Prenup Video',
+    description: 'Watch our prenup video on Facebook',
+    href: 'https://www.facebook.com/share/v/19sLmr6qhJ/',
+    src: photoEntries.find(([path]) => path.endsWith('prenup-montebello-2.webp'))?.[1],
+    type: 'video',
+  },
+]
 
 function PrenupSlideshow() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -170,6 +186,28 @@ export default function Prenup() {
       <p className="prenup-intro">
         A few of our favorite moments from our prenup shoot.
       </p>
+
+      <section className="prenup-facebook" aria-labelledby="prenup-facebook-heading">
+        <h2 id="prenup-facebook-heading">More on Facebook</h2>
+        <div className="prenup-facebook-links">
+          {facebookPreviews.map((preview) => (
+            <a
+              key={preview.href}
+              className={`prenup-facebook-link prenup-facebook-link-${preview.type}`}
+              href={preview.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img src={preview.src} alt="" loading="lazy" decoding="async" />
+              {preview.type === 'video' && <span className="prenup-facebook-play" aria-hidden="true" />}
+              <span className="prenup-facebook-link-text">
+                <span className="prenup-facebook-link-title">{preview.title}</span>
+                <span className="prenup-facebook-link-description">{preview.description}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {slideshowPhotos.length > 0 && <PrenupSlideshow />}
 
